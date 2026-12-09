@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="description" content="Encurte links com rapidez e segurança no taniguchi.dev." />
+    <title>Encurtador — taniguchi.dev</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Cpath d='M26 38l12-12m-18 2l-4 4a10 10 0 0014 14l4-4m6-20l4-4a10 10 0 00-14-14l-4 4' fill='none' stroke='%237ee787' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <a class="back" href="https://taniguchi.dev/">← taniguchi.dev</a>
+      <section class="card" aria-labelledby="title">
+        <p class="eyebrow"><span class="dot"></span> FERRAMENTA GRATUITA</p>
+        <h1 id="title">Encurtador<br /><span>de links</span></h1>
+        <p class="intro">Transforme um endereço longo em um link fácil de compartilhar.</p>
+        <form id="shorten-form">
+          <label for="long-url">Link original</label>
+          <div class="field"><input id="long-url" name="url" type="url" placeholder="https://exemplo.com/seu-link" autocomplete="url" required /><button id="submit" type="submit">Encurtar <span aria-hidden="true">↗</span></button></div>
+          <details><summary>Personalizar final do link</summary><div class="custom"><span>is.gd/</span><input id="custom-slug" name="shorturl" type="text" minlength="5" maxlength="30" pattern="[A-Za-z0-9_]{5,30}" placeholder="meu_link" aria-label="Final personalizado" /><small>5–30 caracteres: letras, números ou _</small></div></details>
+        </form>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <section id="result" class="result" hidden aria-label="Link encurtado">
+          <label for="short-url">Seu link curto</label>
+          <div class="field result-field"><input id="short-url" readonly /><button id="copy" type="button">Copiar</button></div>
+          <a id="open-short" class="open-link" target="_blank" rel="noopener noreferrer">Abrir link ↗</a>
+        </section>
+        <p class="privacy">O endereço enviado é processado pelo serviço <a href="https://is.gd/" target="_blank" rel="noopener noreferrer">is.gd</a> para criar o link curto. Links criados são públicos e permanentes.</p>
+      </section>
+      <footer>Feito por <a href="https://taniguchi.dev/">Ian Taniguchi</a></footer>
+    </main>
+  </body>
+</html>
